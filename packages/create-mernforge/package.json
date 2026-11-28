@@ -1,0 +1,26 @@
+{
+  "name": "create-mernforge",
+  "version": "0.1.0",
+  "description": "Create MERN applications with a single command",
+  "type": "module",
+  "bin": {
+    "create-mernforge": "./bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "templates"
+  ],
+  "scripts": {
+    "dev": "node ./bin/cli.js --help",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^15.1.0",
+    "validate-npm-package-name": "^7.0.2"
+  }
+}

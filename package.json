@@ -1,0 +1,15 @@
+{
+  "name": "mernforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A developer-friendly MERN application generator",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=create-mernforge",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,16 @@
+
+node_modules/
+.env
+.env.*
+!.env.example
+
+dist/
+coverage/
+.vite/
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+packages/create-mernforge/templates/**/package-lock.json
+packages/create-mernforge/templates/**/node_modules/
