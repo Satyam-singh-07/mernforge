@@ -11,6 +11,9 @@ Inspired by Laravel's developer experience, MernForge aims to reduce repetitive 
 - CLI-based project generation
 - React + Vite frontend
 - Express backend
+- MongoDB integration using Mongoose
+- Environment variable configuration using dotenv
+- MongoDB connection handling
 - npm workspace configuration
 - Input validation and overwrite protection
 - Automated tests
@@ -38,11 +41,22 @@ npm install
 npm run dev
 ```
 
+## MongoDB Setup
+
+Generated projects include MongoDB integration using Mongoose.
+
+### 1. Install dependencies
+
+```bash
+npm install
+
 ## Project Status
 
 MernForge is in early development (v0.1.0).
 
-MongoDB integration, authentication, and Laravel-inspired code generation are planned but not yet implemented.
+Current backend template includes MongoDB integration using Mongoose.
+
+Authentication and Laravel-inspired code generation are planned for future releases.
 
 The package has not yet been published to npm.
 

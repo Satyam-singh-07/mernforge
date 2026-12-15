@@ -21,13 +21,14 @@ function createTestDirectory(t) {
   return directory;
 }
 
-test("generates a MERN application", (t) => {
+test("generates a MERN application with MongoDB integration", (t) => {
   const cwd = createTestDirectory(t);
 
   const target = generateProject("demo-app", cwd);
 
   assert.equal(target, path.join(cwd, "demo-app"));
 
+  // Verify generated files
   const expectedFiles = [
     "package.json",
     "client/package.json",
@@ -35,6 +36,9 @@ test("generates a MERN application", (t) => {
     "client/src/main.jsx",
     "server/package.json",
     "server/src/index.js",
+    "server/src/config/db.js",
+    "server/.env.example",
+    "server/.gitignore",
   ];
 
   for (const file of expectedFiles) {
@@ -44,11 +48,47 @@ test("generates a MERN application", (t) => {
     );
   }
 
+  // Verify generated project name
   const packageJson = JSON.parse(
     fs.readFileSync(path.join(target, "package.json"), "utf8"),
   );
 
   assert.equal(packageJson.name, "demo-app");
+
+  // Verify MongoDB dependencies
+  const serverPackage = JSON.parse(
+    fs.readFileSync(path.join(target, "server/package.json"), "utf8"),
+  );
+
+  assert.ok(serverPackage.dependencies.mongoose);
+  assert.ok(serverPackage.dependencies.dotenv);
+
+  // Verify MongoDB connection configuration
+  const dbConfig = fs.readFileSync(
+    path.join(target, "server/src/config/db.js"),
+    "utf8",
+  );
+
+  assert.match(dbConfig, /mongoose\.connect/);
+  assert.match(dbConfig, /MONGO_URI/);
+
+  // Verify environment example
+  const envExample = fs.readFileSync(
+    path.join(target, "server/.env.example"),
+    "utf8",
+  );
+
+  assert.match(envExample, /MONGO_URI=/);
+  assert.match(envExample, /PORT=/);
+
+  // Verify environment protection
+  const gitignore = fs.readFileSync(
+    path.join(target, "server/.gitignore"),
+    "utf8",
+  );
+
+  assert.match(gitignore, /\.env/);
+  assert.match(gitignore, /!\.env\.example/);
 });
 
 test("does not copy temporary development files", (t) => {
