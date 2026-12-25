@@ -67,3 +67,38 @@ Contributions, issue reports, documentation improvements, and suggestions are we
 ## License
 
 MIT License.
+
+## MongoDB Setup
+
+MernForge-generated applications use MongoDB through Mongoose.
+
+### 1. Install MongoDB
+
+Make sure MongoDB is installed and running on your machine.
+
+### 2. Configure environment variables
+
+Navigate to the generated project's server directory:
+
+```bash
+cd server
+cp .env.example .env
+```
+
+Update `MONGO_URI` in `.env` if your MongoDB connection string is different.
+
+### 3. Install dependencies
+
+From the generated project root:
+
+```bash
+npm install
+```
+
+### 4. Start the application
+
+```bash
+npm run dev
+```
+
+The backend connects to MongoDB before starting the server.

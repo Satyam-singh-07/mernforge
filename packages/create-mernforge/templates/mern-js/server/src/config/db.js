@@ -5,16 +5,13 @@ const connectDB = async () => {
 
   if (!mongoURI) {
     throw new Error(
-      "MONGO_URI is missing. Please configure it in your .env file."
+      "MONGO_URI is missing. Please configure it in server/.env."
     );
   }
 
   try {
     await mongoose.connect(mongoURI);
-
-    console.log(
-      `MongoDB connected: ${mongoose.connection.host}`
-    );
+    console.log(`MongoDB connected: ${mongoose.connection.host}`);
   } catch (error) {
     console.error("MongoDB connection failed:", error.message);
     throw error;
