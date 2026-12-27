@@ -14,14 +14,24 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Handle unknown routes
-app.use((req, res) => {
-  res.status(404).json({
-    success: false,
-    message: `Route ${req.method} ${req.originalUrl} not found`,
-  });
-});
+// Handle application errors
+app.use((err, req, res, next) => {
+  console.error(err);
 
-app.listen(PORT, () => {
-  console.log(`MernForge server running on port ${PORT}`);
+  if (res.headersSent) {
+    return next(err);
+  }
+
+  const statusCode =
+    Number.isInteger(err.status) && err.status >= 400 && err.status <= 599
+      ? err.status
+      : 500;
+
+  res.status(statusCode).json({
+    success: false,
+    message:
+      statusCode === 400
+        ? "Invalid JSON request body"
+        : "Internal server error",
+  });
 });
