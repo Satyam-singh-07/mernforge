@@ -2,6 +2,7 @@ import dotenv from "dotenv";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import connectDB from "./config/db.js";
+import mongoose from "mongoose"
 
 // Always load .env from the server directory,
 // regardless of where npm run dev is executed.
@@ -18,6 +19,19 @@ app.get("/api/health", (req, res) => {
   res.json({
     success: true,
     message: "MernForge backend is running",
+  });
+});
+
+// Check whether the application and database are ready
+app.get("/api/health/ready", (req, res) => {
+  const databaseConnected = mongoose.connection.readyState === 1;
+
+  res.status(databaseConnected ? 200 : 503).json({
+    success: databaseConnected,
+    message: databaseConnected
+      ? "Application is ready"
+      : "Database connection unavailable",
+    database: databaseConnected ? "connected" : "disconnected",
   });
 });
 
